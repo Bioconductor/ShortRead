@@ -1,5 +1,6 @@
 #include <string.h>
 #include <stdlib.h>             /* atoi */
+#include <limits.h>             /* INT_MAX */
 #include <zlib.h>
 #include "ShortRead.h"
 #include "call.h"
@@ -92,7 +93,10 @@ SEXP write_fastq(SEXP id, SEXP sread, SEXP quality,
         fout = fopen(CHAR(STRING_ELT(fname, 0)), CHAR(STRING_ELT(fmode, 0)));
     else {
         gzout = gzopen(CHAR(STRING_ELT(fname, 0)), CHAR(STRING_ELT(fmode, 0)));
-        gzbuf_n = 4 * width + 8; /* liberal */
+        long long int n = 4LL * width + 8LL; /* liberal */
+        if (n > INT_MAX)
+            Rf_error("some of the read sequences to compress are too long");
+        gzbuf_n = (int) n;
         gzbuf = (char *) R_alloc(sizeof(char), gzbuf_n);
     }
     if ((gzout == NULL) && (fout == NULL))
