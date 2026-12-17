@@ -31,13 +31,13 @@ setMethod(renewable, "missing", function(x, ...) {
 }
 
 setMethod(renewable, ".ShortReadBase", function(x, ...) {
-    structure(list(.renewable_query(class(x))), .Names=class(x))
+    structure(list(.renewable_query(class(x))), names=class(x))
 })
 
 setMethod(renewable, "character", function(x, ...) {
     res <- .renewable_query(x)
     if (!is.list(res))
-        res <- structure(list(res), .Names=x)
+        res <- structure(list(res), names=x)
     res
 })
 

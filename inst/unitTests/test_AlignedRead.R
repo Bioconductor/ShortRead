@@ -104,8 +104,8 @@ test_AlignedRead_readAligned_SolexaExport_withWhat <- function() {
     checkIdentical(e0, as.character(id(aln)[c(1,2, 399, 400)]))
     e1 <- structure(c(41L, 2L, 72L, 4L, 17L, 17L, 5L, 2L, 8L, 70L, 1L,
                       2L, 1L, 1L, 1L, 37L, 1L, 3L, 2L, 1L, 1L, 70L,
-                      1L, 1L, 1L, 4L, 31L, 1L, 1L, 1L), .Dim = 30L,
-                      .Dimnames = structure(list(c("AACACGA",
+                      1L, 1L, 1L, 4L, 31L, 1L, 1L, 1L), dim = 30L,
+                      dimnames = structure(list(c("AACACGA",
                       "AACCCGA", "ACCACGA", "ACCCCGA", "AGACCAA",
                       "AGCACGA", "AGCCCAA", "AGCCCCA", "AGCCCGA",
                       "ATCACGA", "ATCCCCA", "ATCCCGA", "CACCCTC",
@@ -113,7 +113,7 @@ test_AlignedRead_readAligned_SolexaExport_withWhat <- function() {
                       "CGCCCAA", "CGCCCCA", "CTCCCTT", "GCGCCCA",
                       "GGACCAA", "GGACCCA", "GGACNAA", "GGCCCAA",
                       "NNNNNNN", "TGACCAA", "TGCCCTA", "TTCCCTG",
-                      "TTCCCTT")), .Names = ""), class = "table")
+                      "TTCCCTT")), names = ""), class = "table")
     checkIdentical(e1, table(alignData(aln)[["multiplexIndex"]]))
 
     aln0 <- readAligned(src, "PE_export.txt.gz",
