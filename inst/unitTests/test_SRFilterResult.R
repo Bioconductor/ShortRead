@@ -32,7 +32,7 @@ test_SRFilterResult_logic <- function()
         structure(list(Name = c("A", "B", "(A | B)"),
                        Input = c(2L, 2L, 2L), Passing = c(1L, 1L, 2L),
                        Op = c(NA, NA, "|")),
-                  .Names = c("Name", "Input", "Passing", "Op"),
+                  names = c("Name", "Input", "Passing", "Op"),
                   row.names = c(NA, -3L), class = "data.frame")
     checkIdentical(exp, stats(a|b))
 
@@ -40,7 +40,7 @@ test_SRFilterResult_logic <- function()
     exp <-
         structure(list(Name = c("B", "!(B)"), Input = c(2L, 2L),
                        Passing = c(1L, 1L), Op = c(NA, "!")),
-                  .Names = c("Name", "Input", "Passing", "Op"),
+                  names = c("Name", "Input", "Passing", "Op"),
                   row.names = c(NA, -2L), class = "data.frame")
     checkIdentical(exp, stats(!b))
 }
@@ -54,7 +54,7 @@ test_SRFilterResult_SRFilter <- function()
     exp <- 
         structure(list(Name = "A", Input = 10L, Passing = 0L, Op =
                        NA_character_),
-                  .Names = c("Name", "Input", "Passing", "Op"),
+                  names = c("Name", "Input", "Passing", "Op"),
                   row.names = c(NA, -1L), class = "data.frame")
     checkIdentical(exp, stats(x))
 
@@ -65,7 +65,7 @@ test_SRFilterResult_SRFilter <- function()
         structure(list(Name = c("A", "A", "(A & A)"),
                        Input = c(10L, 10L, 10L), Passing = c(0L, 0L, 0L),
                        Op = c(NA, NA, "&")),
-                  .Names = c("Name", "Input", "Passing", "Op"),
+                  names = c("Name", "Input", "Passing", "Op"),
                   row.names = c(NA, -3L), class = "data.frame")
     checkIdentical(exp, stats(x))
 
@@ -77,7 +77,7 @@ test_SRFilterResult_SRFilter <- function()
         structure(list(Name = c("A", "B", "(A | B)"),
                        Input = c(10L, 10L, 10L), Passing = c(0L, 10L, 10L),
                        Op = c(NA, NA, "|")),
-                  .Names = c("Name", "Input", "Passing", "Op"),
+                  names = c("Name", "Input", "Passing", "Op"),
                   row.names = c(NA, -3L), class = "data.frame")
     checkIdentical(exp, stats(x))
 }

@@ -13,7 +13,7 @@ test_readQseq_ShortReadQ<- function()
     checkEquals(158223L, sum(alphabetScore(res)))
     alf <- alphabetFrequency(sread(res), collapse=TRUE, baseOnly=TRUE)
     checkEquals(structure(c(1697L, 1639L, 1481L, 1706L, 133L),
-                          .Names = c("A", "C", "G", "T", "other")),
+                          names = c("A", "C", "G", "T", "other")),
                 alf)
 }
 

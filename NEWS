@@ -1,3 +1,12 @@
+CHANGES IN VERSION 1.74
+-----------------------
+
+INTERNAL CHANGES
+
+    o Use `names`, `dim`, `dimnames` and `levels` instead of the
+      deprecated `.Names`, `.Dim`, `.Dimnames` and `.Label` in
+      structure() calls, avoiding deprecation warnings in R-devel.
+
 CHANGES IN VERSION 1.64
 -----------------------
 
